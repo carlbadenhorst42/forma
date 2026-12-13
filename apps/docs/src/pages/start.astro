@@ -1,0 +1,41 @@
+---
+import Layout from "../Layout.astro";
+import { CodeBlock } from "@forma/components";
+---
+
+<Layout title="Get started">
+  <article class="page">
+    <span class="meta dot">Setup / v0.1.0</span>
+    <h1>Get started</h1>
+    <p>
+      From the Forma repository root, use Node 24 and npm. The components and
+      tokens resolve locally through npm workspaces.
+    </p>
+    <h2>01 / Run the starter</h2>
+    <CodeBlock code={"npm ci\nnpm run starter"} />
+    <p>
+      Open the local address printed by Astro. Edit{" "}
+      <code>apps/starter/src/pages/index.astro</code> to build your first page.
+    </p>
+    <h2>02 / Use a component</h2>
+    <CodeBlock
+      code={`---
+import '@forma/tokens/index.css';
+import { Button } from '@forma/components';
+---
+<Button variant="solid">Save changes</Button>`}
+    />
+    <p>
+      Import the tokens once in your layout. Each{" "}
+      <a href="/components/">component page</a> includes a copyable example.
+    </p>
+    <h2>03 / Customise the theme</h2>
+    <CodeBlock code={".project { --offset: 6px; --signal: var(--cyan); }"} />
+    <p>
+      Apply this class to a container in the starter. Use{" "}
+      <code>packages/tokens/index.css</code> for changes shared by both apps.
+    </p>
+    <h2>04 / Verify</h2>
+    <CodeBlock code={"npm run check\nnpm run build\nnpm run preview"} />
+  </article>
+</Layout>

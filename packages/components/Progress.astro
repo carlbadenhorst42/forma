@@ -1,0 +1,11 @@
+---
+interface Props {
+  label: string;
+  value: number;
+}
+const { label, value } = Astro.props;
+---
+
+<label class="stack">
+  {label} · {value}%<progress max="100" value={value} />
+</label>

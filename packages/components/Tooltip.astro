@@ -1,0 +1,52 @@
+---
+interface Props {
+  label: string;
+  hint: string;
+}
+const { label, hint } = Astro.props;
+const uid = crypto.randomUUID();
+---
+
+<span data-tip>
+  <button type="button" class="btn" aria-describedby={uid}>
+    {label}
+  </button>
+  <span id={uid} role="tooltip">
+    {hint}
+  </span>
+</span>
+<style>
+  [data-tip] {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--xs);
+  }
+  [role="tooltip"] {
+    background: var(--ink);
+    color: var(--paper);
+    padding: var(--xs);
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-tip]").forEach((root) => {
+    const b = root.querySelector("button")!,
+      t = root.querySelector("span")!;
+    const show = () => (t.hidden = false),
+      hide = () => (t.hidden = true);
+    hide();
+    b.onfocus = show;
+    b.onclick = show;
+    root.onmouseenter = show;
+    root.onmouseleave = () => {
+      if (!b.matches(":focus-visible")) hide();
+    };
+    b.onblur = hide;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hide();
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (!root.contains(e.target as Node)) hide();
+    });
+  });
+</script>

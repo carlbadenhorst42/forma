@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  disabled?: boolean;
+  required?: boolean;
+  checked?: boolean;
+}
+const { label, ...rest } = Astro.props;
+---
+
+<label>
+  <input type="checkbox" {...rest} /> {label}
+</label>

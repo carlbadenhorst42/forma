@@ -1,0 +1,14 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  disabled?: boolean;
+  required?: boolean;
+}
+const { label, ...rest } = Astro.props;
+---
+
+<label class="field">
+  {label}
+  <textarea {...rest}></textarea>
+</label>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  prev?: string;
+  next?: string;
+}
+const { prev, next } = Astro.props;
+---
+
+<nav aria-label="Pagination" class="row">
+  {prev && (
+    <a class="btn" rel="prev" href={prev}>
+      ← Previous
+    </a>
+  )}
+  {next && (
+    <a class="btn" rel="next" href={next}>
+      Next →
+    </a>
+  )}
+</nav>

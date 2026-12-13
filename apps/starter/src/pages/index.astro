@@ -1,0 +1,88 @@
+---
+import "@forma/tokens/index.css";
+import {
+  Container,
+  Header,
+  Grid,
+  Stack,
+  Button,
+  Footer,
+  Accordion,
+} from "@forma/components";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Forma — Starter</title>
+    <meta
+      name="description"
+      content="A starting point for a project built with Forma and Astro."
+    />
+  </head>
+  <body>
+    <Container>
+      <Header title="Forma">
+        <a href="#guide">Guide ↓</a>
+      </Header>
+      <main class="section">
+        <Grid>
+          <div class="intro">
+            <Stack>
+              <div class="meta dot">Astro starter</div>
+              <h1>Start here.</h1>
+              <form action="#guide">
+                <Button type="submit" variant="solid">
+                  Explore the starter ↓
+                </Button>
+              </form>
+            </Stack>
+          </div>
+          <aside id="guide">
+            <Accordion title="Edit this page">
+              Open apps/starter/src/pages/index.astro and replace this example
+              with your content.
+            </Accordion>
+            <Accordion title="Change the theme">
+              Override CSS variables on the page or edit the shared tokens
+              package.
+            </Accordion>
+          </aside>
+        </Grid>
+      </main>
+      <Footer>
+        Forma / 01 <a href="#">Back to top ↑</a>
+      </Footer>
+    </Container>
+  </body>
+</html>
+<style>
+  body {
+    padding-top: var(--l);
+  }
+  main {
+    margin-top: var(--l);
+    min-height: 65vh;
+  }
+  aside {
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 768px) {
+    .intro {
+      --span: 5;
+    }
+    aside {
+      --span: 3;
+    }
+  }
+  @media (min-width: 1200px) {
+    .intro {
+      --span: 8;
+    }
+    aside {
+      --span: 4;
+    }
+  }
+</style>

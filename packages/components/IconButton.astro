@@ -1,0 +1,12 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<button class="btn" type="button" aria-label={label}>
+  <span aria-hidden="true">
+    <slot />
+  </span>
+</button>

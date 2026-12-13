@@ -1,0 +1,15 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  disabled?: boolean;
+  required?: boolean;
+  value: string;
+  checked?: boolean;
+}
+const { label, ...rest } = Astro.props;
+---
+
+<label>
+  <input type="radio" {...rest} /> {label}
+</label>

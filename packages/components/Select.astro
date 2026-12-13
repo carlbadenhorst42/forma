@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  disabled?: boolean;
+  required?: boolean;
+  options: string[];
+}
+const { label, options, ...rest } = Astro.props;
+---
+
+<label class="field">
+  {label}
+  <select {...rest}>
+    {options.map((o) => (
+      <option>{o}</option>
+    ))}
+  </select>
+</label>

@@ -1,0 +1,167 @@
+---
+import Layout from "../../Layout.astro";
+import { groups, library } from "../../library";
+import { CodeBlock, Table } from "@forma/components";
+export function getStaticPaths() {
+  return library.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const examples = import.meta.glob<{
+  default: typeof import("../../examples/Button.astro").default;
+}>("../../examples/*.astro", { eager: true });
+const sources = import.meta.glob<string>("../../examples/*.astro", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const key = "../../examples/" + c.n + ".astro";
+const Example = examples[key].default;
+const rows = c.props
+  ? c.props.split(";").map((s) => {
+      let i = s.indexOf(":");
+      let name = s.slice(0, i);
+      return [
+        name.replace("?", ""),
+        s.slice(i + 1),
+        name.endsWith("?")
+          ? name === "variant?"
+            ? "outline"
+            : name === "type?"
+              ? c.n === "Input"
+                ? "text"
+                : "button"
+              : s.endsWith("boolean")
+                ? "false"
+                : "—"
+          : "Required",
+      ];
+    })
+  : [];
+if (c.slot) rows.push(["Default slot", "Astro content", "Empty"]);
+const tokens = (
+  {
+    Layout: "--gutter, --m, --columns",
+    Interactive: "--rule, --ink, --paper",
+    Forms: "--rule, --s, --ink",
+    Actions: "--cast, --offset, --ink",
+    Navigation: "--m, --ink",
+    Content: "--ink, --paper",
+    Feedback: "--ink, --signal",
+  } as Record<string, string>
+)[c.g];
+const usage: Record<string, string> = {
+  Button:
+    "Choose a primary button for the main action, an outline for secondary actions and disabled when an action is unavailable.",
+  Accordion: "Reveal optional information without leaving the page.",
+  Tabs: "Group short, related text panels under a single label.",
+  Dialog: "Ask for attention before continuing a task.",
+  Tooltip: "Add a short explanation to an unfamiliar term.",
+  Input: "Collect a single line of text. The second example shows an error.",
+  Radio: "Choose one value from a named group.",
+  Checkbox: "Collect an independent yes or no choice.",
+  Select: "Offer a compact list of text options.",
+  Textarea: "Use a multiline field for notes or feedback.",
+  Status: "Show the current state of a process.",
+  Progress: "Show how far a task has advanced.",
+  Alert: "Surface an important error or warning.",
+  IconButton: "Use a compact symbol for a familiar action.",
+  TextLink: "Navigate to another page or section.",
+};
+const interactive = ["Actions", "Interactive", "Navigation", "Forms"].includes(
+  c.g,
+);
+---
+
+<Layout title={c.n} description={c.desc}>
+  <div class="docs page">
+    <aside class="side">
+      <nav aria-label="Component list">
+        {groups.map((g) => (
+          <div>
+            <h3>{g}</h3>
+            {library
+              .filter((x) => x.g === g)
+              .map((x) => (
+                <a
+                  href={"/components/" + x.slug + "/"}
+                  aria-current={x === c || x.n === c.n ? "page" : undefined}
+                >
+                  {x.n}
+                </a>
+              ))}
+          </div>
+        ))}
+      </nav>
+    </aside>
+    <article style="min-width:0">
+      <div class="meta">
+        <a href="/components/">Components</a> / {c.g}
+      </div>
+      <h1>{c.n}</h1>
+      <p>{usage[c.n] || c.desc}</p>
+      <div class="demo panel row">
+        <Example />
+        {["Button", "IconButton"].includes(c.n) && (
+          <output aria-live="polite"></output>
+        )}
+      </div>
+      <div class="bar" id="source">
+        <h2>Astro source</h2>
+        <button hidden id="copy" class="btn" aria-live="polite">
+          Copy code
+        </button>
+      </div>
+      <div id="snippet">
+        <CodeBlock code={sources[key].trim()} />
+      </div>
+      <h2>Props & slots</h2>
+      <Table
+        label="Component API"
+        headers={["Name", "Type", "Default"]}
+        rows={rows}
+      />
+      <h2>Accessibility</h2>
+      <p>
+        {interactive
+          ? "Use Tab to reach each control and Shift + Tab to return. Keep focus visible and use descriptive labels. "
+          : "Keep the DOM in reading order and preserve text alternatives to colour. "}
+        {c.desc}
+      </p>
+      <h2>Design tokens</h2>
+      <p>
+        <a href="/foundations/">Foundations</a> · <code>{tokens}</code>
+      </p>
+    </article>
+  </div>
+</Layout>
+<script>
+  const output = document.querySelector("output");
+  if (output) {
+    let count = 0;
+    document
+      .querySelectorAll<HTMLButtonElement>(".demo button")
+      .forEach((button) =>
+        button.addEventListener("click", () => {
+          output.value =
+            (button.getAttribute("aria-label") || button.innerText) +
+            " · " +
+            ++count;
+        }),
+      );
+  }
+  const b = document.querySelector<HTMLButtonElement>("#copy")!;
+  if (navigator.clipboard) {
+    b.hidden = false;
+    b.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(
+          document.querySelector("#snippet code")!.textContent!,
+        );
+        b.textContent = "Copied ✓";
+      } catch {
+        b.textContent = "Select text to copy";
+      }
+      setTimeout(() => (b.textContent = "Copy code"), 2200);
+    };
+  }
+</script>

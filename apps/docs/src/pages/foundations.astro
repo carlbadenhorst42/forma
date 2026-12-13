@@ -1,0 +1,106 @@
+---
+import css from "@forma/tokens/index.css?raw";
+const hex = ["alabaster", "petrol", "cyan", "vermilion"].map((name) =>
+  css
+    .split("--" + name + ":")[1]
+    .split(";")[0]
+    .trim(),
+);
+import Layout from "../Layout.astro";
+import { Grid, Table } from "@forma/components";
+---
+
+<Layout title="Foundations">
+  <article class="page">
+    <span class="meta dot">Design tokens</span>
+    <h1>Foundations</h1>
+    <p>
+      Change shared CSS variables to adapt the entire system. Override a role on
+      a single container to limit its reach.
+    </p>
+    <h2 id="colour">Colour</h2>
+    <div class="index">
+      {["paper", "ink", "info", "signal"].map((c, i) => (
+        <div>
+          <div
+            style={
+              "height:120px;border:var(--rule);background:var(--" + c + ")"
+            }
+          ></div>
+          <strong>{["Alabaster", "Petrol", "Cyan", "Vermilion"][i]}</strong> ·{" "}
+          <code>--{c}</code>
+          <div class="meta">{hex[i]}</div>
+        </div>
+      ))}
+    </div>
+    <p style="margin-top:var(--m)">
+      Use petrol and alabaster for body text (10.67:1 contrast). Reserve the
+      signal colours for accents, illustrations and large type against petrol.
+    </p>
+    <h2 id="typography">Typography</h2>
+    {["display", "title", "lead", "body", "small"].map((t) => (
+      <div class="bar" style="border-top:var(--rule);padding:var(--s) 0">
+        <b
+          style={
+            "font-size:var(--" + t + ");line-height:1;letter-spacing:-.055em"
+          }
+        >
+          Inter Aa
+        </b>
+        <code>--{t}</code>
+      </div>
+    ))}
+    <h2 id="grid">Grid</h2>
+    <Grid>
+      {Array.from({ length: 12 }, (_, i) => (
+        <b class="col">{i + 1}</b>
+      ))}
+    </Grid>
+    <Table
+      label="Responsive grid"
+      headers={["From", "Columns", "Gutter", "Margin"]}
+      rows={[
+        ["0", "4", "16px", "20px"],
+        ["768px", "8", "24px", "32px"],
+        ["1200px", "12", "32px", "48px"],
+      ]}
+    />
+    <h2>Spacing</h2>
+    {["u", "xs", "s", "m", "l", "xl", "xxl"].map((s, i) => (
+      <div class="row">
+        <code style="width:5em">--{s}</code>
+        <div
+          style={"height:12px;background:var(--ink);width:var(--" + s + ")"}
+        ></div>
+        {[4, 8, 12, 20, 32, 48, 72][i]}px
+      </div>
+    ))}
+    <h2>Borders & motion</h2>
+    <p>
+      Use <code>--rule</code> for 2px edges and <code>--cast</code> for a hard
+      shadow. Pressing a <a href="/components/button/">button</a> removes its
+      shadow and moves it by <code>--offset</code>. Reduced motion keeps the
+      button in place.
+    </p>
+  </article>
+</Layout>
+<style>
+  .col {
+    --span: 1;
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: var(--l) 0;
+    margin-bottom: var(--m);
+  }
+  @media (max-width: 1199px) {
+    .col:nth-child(n + 9) {
+      display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .col:nth-child(n + 5) {
+      display: none;
+    }
+  }
+</style>

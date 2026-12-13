@@ -1,0 +1,22 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  disabled?: boolean;
+  required?: boolean;
+  type?: "email" | "text" | "url";
+  error?: string;
+}
+const { label, error, ...rest } = Astro.props;
+const uid = crypto.randomUUID();
+---
+
+<label class="field">
+  {label}
+  <input
+    {...rest}
+    aria-invalid={error ? true : undefined}
+    aria-describedby={error ? uid : undefined}
+  />
+  {error && <small id={uid}>{error}</small>}
+</label>

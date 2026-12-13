@@ -1,0 +1,74 @@
+---
+import "@forma/tokens/index.css";
+import "./site.css";
+import { Container } from "@forma/components";
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Forma is a Swiss-Brutalist design system for Astro. Explore tokens, responsive layouts and accessible component examples.",
+} = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — Forma</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <a href="#main" class="skip btn">
+      Skip to content
+    </a>
+    <header class="mast">
+      <Container>
+        <div class="bar">
+          <a href="/" class="brand">
+            <svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M0 0H42L34 10H0ZM0 13H32L24 23H0ZM0 26H22L14 36H0Z"
+              />
+            </svg>
+            Forma
+          </a>
+          <nav class="row" aria-label="Main">
+            {[
+              ["/", "Overview"],
+              ["/foundations/", "Foundations"],
+              ["/components/", "Components"],
+            ].map(([url, name]) => (
+              <a
+                href={url}
+                aria-current={
+                  (url === "/" ? path === url : path.startsWith(url))
+                    ? "page"
+                    : undefined
+                }
+              >
+                {name}
+              </a>
+            ))}
+          </nav>
+          <a class="btn" href="/start/">
+            Get started <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </Container>
+    </header>
+    <Container>
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="section bar meta">
+        <span>Forma / Astro design system</span>
+        <a href="#main">Back to top ↑</a>
+      </footer>
+    </Container>
+  </body>
+</html>

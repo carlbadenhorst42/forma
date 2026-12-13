@@ -1,0 +1,161 @@
+---
+const labels = ["Layered structure", "Vertical rhythm", "Modular grid"];
+---
+
+<figure>
+  <div class="drawing">
+    <svg
+      viewBox="0 0 600 458"
+      aria-hidden="true"
+      stroke="var(--ink)"
+      stroke-width="2.3"
+      stroke-linejoin="round"
+    >
+      <g data-art>
+        <path
+          d="M72 160V315M528 160V315M300 278V437M300 22V152"
+          stroke-dasharray="5 6"
+          fill="none"
+          stroke-width="1.5"
+        />
+        {["var(--ink)", "var(--info)", "var(--signal)"].map((c, i) => (
+          <g transform={"translate(300 " + (294 - i * 74) + ")"}>
+            <path
+              d="M-228 0L0 119L228 0V28L0 147L-228 28Z"
+              fill={i ? c : "var(--ink)"}
+            />
+            <path d="M0 119V147L228 28V0Z" fill="var(--ink)" />
+            <path d="M-228 0L0 -119L228 0L0 119Z" fill={c} />
+            {i === 0 && (
+              <path
+                d="M-222 2L0 118L222 2M0 118V143"
+                stroke="var(--paper)"
+                stroke-width="1.4"
+                fill="none"
+              />
+            )}
+            <ellipse rx="111" ry="57" fill="var(--ink)" />
+            <path
+              d="M-108 14A111 57 0 0 0 108 14A111 57 0 0 0 -108 14Z"
+              fill={i === 2 ? "var(--paper)" : "var(--ink)"}
+            />
+          </g>
+        ))}
+      </g>
+      <g data-art style="display:none">
+        {Array.from({ length: 8 }, (_, i) => (
+          <path
+            d="M0 0l120 -62v262l-120 62Z"
+            transform={
+              "translate(" + (50 + 52 * i) + " " + (170 - 10 * i) + ")"
+            }
+            fill={
+              ["var(--info)", "var(--paper)", "var(--signal)", "var(--ink)"][
+                i % 4
+              ]
+            }
+          />
+        ))}
+      </g>
+      <g data-art style="display:none">
+        {Array.from({ length: 9 }, (_, i) => (
+          <g
+            transform={
+              "translate(" +
+              (300 + ((i % 3) - Math.floor(i / 3)) * 110) +
+              " " +
+              (98 + ((i % 3) + Math.floor(i / 3)) * 58) +
+              ")"
+            }
+          >
+            <path d="M-100 0L0 52L100 0V40L0 92L-100 40Z" fill="var(--ink)" />
+            <path
+              d="M-100 0L0 -52L100 0L0 52Z"
+              fill={["var(--signal)", "var(--paper)", "var(--info)"][i % 3]}
+            />
+          </g>
+        ))}
+      </g>
+    </svg>
+    {[0, 1, 2, 3].map((i) => (
+      <i
+        style={`${i < 2 ? "top" : "bottom"}:-9px;${i % 2 ? "right" : "left"}:-9px`}
+      >
+        +
+      </i>
+    ))}
+  </div>
+  <figcaption class="bar meta">
+    <span aria-live="polite">
+      {labels.map((l, i) => (
+        <span data-caption hidden={i !== 0}>
+          Fig. 0{i + 1} &nbsp; / &nbsp; {l}
+        </span>
+      ))}
+    </span>
+    <div hidden data-arrows>
+      <button aria-label="Previous figure">←</button>
+      <button aria-label="Next figure">→</button>
+    </div>
+  </figcaption>
+</figure>
+<style>
+  .drawing {
+    position: relative;
+    background-image:
+      linear-gradient(var(--faint) 1px, transparent 1px),
+      linear-gradient(90deg, var(--faint) 1px, transparent 1px);
+    background-size: 5% 6.25%;
+    border-right: 1px solid var(--faint);
+    border-bottom: 1px solid var(--faint);
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  i {
+    position: absolute;
+    font: 20px/18px var(--mono);
+    width: 18px;
+    text-align: center;
+  }
+  figcaption {
+    margin-top: var(--m);
+    gap: 6px;
+  }
+  button {
+    border: var(--rule);
+    width: 42px;
+    height: 38px;
+    font: 22px var(--sans);
+    box-shadow: 2px 2px var(--ink);
+  }
+  button + button {
+    margin-left: 10px;
+  }
+  button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+</style>
+<script>
+  let index = 0;
+  const controls = document.querySelector<HTMLElement>("[data-arrows]")!;
+  controls.hidden = false;
+  controls.querySelectorAll("button").forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        index = (index + (i ? 1 : 2)) % 3;
+        document
+          .querySelectorAll<SVGGElement>("[data-art]")
+          .forEach((g, j) => (g.style.display = index === j ? "" : "none"));
+        document
+          .querySelectorAll<HTMLElement>("[data-caption]")
+          .forEach((c, j) => (c.hidden = index !== j));
+      }),
+  );
+</script>

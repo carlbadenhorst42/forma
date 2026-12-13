@@ -1,0 +1,1 @@
+{"name":"docs","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","check":"astro check","preview":"astro preview"},"dependencies":{"astro":"^6.0.0","@forma/tokens":"*","@forma/components":"*"},"devDependencies":{"@astrojs/check":"latest","typescript":"^5.9.0"}}

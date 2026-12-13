@@ -1,0 +1,33 @@
+---
+interface Props {
+  label: string;
+  title: string;
+}
+const { label, title } = Astro.props;
+---
+
+<div data-modal>
+  <button class="btn" hidden type="button">
+    {label}
+  </button>
+  <div class="stack">
+    <h3>{title}</h3>
+    <slot />
+  </div>
+  <dialog aria-label={title}>
+    <form method="dialog" style="margin-top:var(--m)">
+      <button class="btn">Close</button>
+    </form>
+  </dialog>
+</div>
+<script>
+  document.querySelectorAll("[data-modal]").forEach((root) => {
+    const d = root.querySelector("dialog")!,
+      b = root.querySelector("button")!;
+    if (!d.showModal) return;
+    d.prepend(root.querySelector("div")!);
+    b.hidden = false;
+    b.onclick = () => d.showModal();
+    d.onclose = () => b.focus();
+  });
+</script>

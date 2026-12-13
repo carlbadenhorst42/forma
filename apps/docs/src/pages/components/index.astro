@@ -1,0 +1,29 @@
+---
+import Layout from "../../Layout.astro";
+import { groups, library } from "../../library";
+---
+
+<Layout title="Components">
+  <div class="page">
+    <span class="meta dot">Library / {library.length} components</span>
+    <h1>Components</h1>
+    <p>
+      Try each component, inspect its states and copy the Astro source. Explore
+      the <a href="/foundations/">foundations</a> behind the library.
+    </p>
+    {groups.map((g) => (
+      <section>
+        <h2>{g}</h2>
+        <div class="index">
+          {library
+            .filter((c) => c.g === g)
+            .map((c) => (
+              <a class="btn" href={"/components/" + c.slug + "/"}>
+                {c.n} <span>↗</span>
+              </a>
+            ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>

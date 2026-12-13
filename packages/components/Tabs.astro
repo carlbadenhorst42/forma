@@ -1,0 +1,70 @@
+---
+interface Props {
+  label: string;
+  items: { title: string; text: string }[];
+}
+const { label, items } = Astro.props;
+const uid = crypto.randomUUID();
+---
+
+<div data-tabs>
+  <div class="row" aria-label={label}>
+    {items.map((item, i) => (
+      <a class="btn" id={uid + "t" + i} href={"#" + uid + i}>
+        {item.title}
+      </a>
+    ))}
+  </div>
+  {items.map((item, i) => (
+    <section
+      class="panel"
+      style="margin-top:var(--m)"
+      id={uid + i}
+      tabindex="0"
+    >
+      {item.text}
+    </section>
+  ))}
+</div>
+<script>
+  document.querySelectorAll("[data-tabs]").forEach((root) => {
+    const links = Array.from(root.querySelectorAll("a")),
+      panels = root.querySelectorAll("section");
+    root.firstElementChild!.setAttribute("role", "tablist");
+    function select(i: number) {
+      links.forEach((a, j) => {
+        a.tabIndex = i === j ? 0 : -1;
+        a.setAttribute("aria-selected", String(i === j));
+        panels[j].hidden = i !== j;
+      });
+    }
+    links.forEach((a, i) => {
+      a.setAttribute("role", "tab");
+      a.setAttribute("aria-controls", panels[i].id);
+      panels[i].setAttribute("role", "tabpanel");
+      panels[i].setAttribute("aria-labelledby", a.id);
+      a.onclick = (e) => {
+        e.preventDefault();
+        select(i);
+      };
+      a.onkeydown = (e) => {
+        const n = links.length;
+        const j = (
+          {
+            ArrowLeft: (i + n - 1) % n,
+            ArrowRight: (i + 1) % n,
+            Home: 0,
+            End: n - 1,
+            " ": i,
+          } as Record<string, number>
+        )[e.key];
+        if (typeof j === "number") {
+          e.preventDefault();
+          select(j);
+          links[j].focus();
+        }
+      };
+    });
+    select(0);
+  });
+</script>

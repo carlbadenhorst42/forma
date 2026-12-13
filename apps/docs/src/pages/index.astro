@@ -1,0 +1,62 @@
+---
+import Layout from "../Layout.astro";
+import Art from "../Art.astro";
+---
+
+<Layout title="Swiss-Brutalist Design System">
+  <div class="hero">
+    <div>
+      <div class="meta kicker">Astro design system &nbsp; / &nbsp; v0.1.0</div>
+      <h1>
+        Swiss
+        <br />
+        Brutalist
+      </h1>
+      <p>
+        A design system for Astro built on Swiss grids, bold typography and
+        tactile interactions.
+      </p>
+      <div class="row">
+        <a href="/components/" class="btn solid">
+          Browse components <span class="arr">→</span>
+        </a>
+        <a href="/foundations/" class="btn">
+          Foundations <span class="arr">↘</span>
+        </a>
+      </div>
+    </div>
+    <Art />
+  </div>
+  <section class="showcase">
+    <div class="bar">
+      <h2>Foundations</h2>
+      <a href="/foundations/" class="meta">
+        View all ↗
+      </a>
+    </div>
+    <div class="tiles">
+      {["Colour", "Typography", "Grid"].map((name, i) => (
+        <a class="tile" href={"/foundations/#" + name.toLowerCase()}>
+          <div class="sample" aria-hidden="true">
+            {i === 0 ? (
+              ["paper", "ink", "info", "signal"].map((c) => (
+                <i style={"background:var(--" + c + ")"} />
+              ))
+            ) : i === 1 ? (
+              <strong style="font-size:6rem;line-height:1;letter-spacing:-.09em">
+                AaBb
+              </strong>
+            ) : (
+              Array.from({ length: 8 }, () => (
+                <i style="background:var(--info)" />
+              ))
+            )}
+          </div>
+          <div class="bar">
+            <span>{name}</span>↗
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
